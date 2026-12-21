@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T07:55:04.897Z",
+ "updated": "2026-12-21T08:00:31.930Z",
  "products": [
   {
    "code": "2010",
@@ -63,6 +63,14 @@
    "stock": 1,
    "buy": 1800,
    "retail": 2430,
+   "wholesale": 0
+  },
+  {
+   "code": "2018",
+   "name": "SMOK REV",
+   "stock": 1,
+   "buy": 300,
+   "retail": 410,
    "wholesale": 0
   }
  ]
