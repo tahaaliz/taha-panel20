@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>مدیریت Pod2Pod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1428;--card:#12203d;--line:#223458;--txt:#e8f1ff;--mut:#8ea3c7;--acc:#27c8ff;--ok:#2fd18b;--bad:#ff5d6c;--warn:#ffb84d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Vazirmatn,system-ui,sans-serif;font-size:15px}
+input,textarea,button{font:inherit;color:inherit}
+input,textarea{width:100%;background:#0c1830;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+input:focus,textarea:focus{border-color:var(--acc)}
+button{background:var(--acc);color:#04202b;border:0;border-radius:10px;padding:10px 16px;font-weight:bold;cursor:pointer}
+button.sec{background:#1b2c4e;color:var(--txt);border:1px solid var(--line)}
+button.del{background:transparent;color:var(--bad);border:1px solid var(--bad);padding:6px 10px}
+.hidden{display:none!important}
+.wrap{max-width:960px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px;color:var(--acc)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+.tabs button{background:#1b2c4e;color:var(--mut);border:1px solid var(--line);white-space:nowrap}
+.tabs button.on{background:var(--acc);color:#04202b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.grid3{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-size:13px;font-weight:normal}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--mut);font-size:13px}
+.err{color:var(--bad);font-size:13px;margin-top:8px}
+.ok{color:var(--ok)}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px}
+#login .card{width:100%;max-width:360px}
+code{background:#0c1830;padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.ltr{direction:ltr;text-align:right}
+.pub{position:sticky;bottom:10px;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+body{font-family:Vazirmatn,Tahoma,system-ui,sans-serif;min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,255,.28),transparent 60%),radial-gradient(800px 500px at 10% 0%,rgba(39,200,255,.22),transparent 60%),var(--bg);background-attachment:fixed}
+.card{background:rgba(18,32,61,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.35),0 0 30px rgba(39,200,255,.06)}
+input:focus,textarea:focus{box-shadow:0 0 0 3px rgba(39,200,255,.18),0 0 24px rgba(39,200,255,.25)}
+button:not(.sec):not(.del){background:linear-gradient(90deg,#27c8ff,#8b5cff);color:#fff;box-shadow:0 0 18px rgba(39,200,255,.35)}
+.tabs button.on{background:linear-gradient(90deg,#27c8ff,#8b5cff);color:#fff}
+.logo{text-align:center;padding:10px 0 14px}
+.logo b{display:block;font-family:Orbitron,Tahoma,sans-serif;font-weight:900;font-size:clamp(38px,10vw,64px);letter-spacing:2px;direction:ltr;background:linear-gradient(90deg,#27c8ff,#8b5cff,#27c8ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(39,200,255,.55)) drop-shadow(0 0 28px rgba(139,92,255,.4));animation:shine 5s linear infinite}
+.logo span{color:var(--mut);font-size:13px}
+@keyframes shine{to{background-position:200% center}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="card">
+    <div class="logo"><b>Pod2Pod</b><span>مدیریت</span></div>
+    <p class="mut" style="text-align:center;margin-top:0">ورود مدیر</p>
+    <label>نام کاربری</label><input id="lu" autocapitalize="off">
+    <div style="height:10px"></div>
+    <label>رمز عبور</label><input id="lp" type="password">
+    <div id="lerr" class="err"></div>
+    <div style="height:10px"></div>
+    <button style="width:100%" onclick="doLogin()">ورود</button>
+    <p id="firstHint" class="mut hidden">اولین ورود: <code>admin</code> و رمز <code>1234</code> — بعدش عوضش کن.</p>
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <header style="justify-content:flex-end"><button class="sec" onclick="logout()">خروج</button></header>
+  <div class="logo"><b>Pod2Pod</b><span>مدیریت قیمت و محصولات</span></div>
+
+  <div class="tabs" id="tabs">
+    <button data-t="list" class="on">محصولات</button>
+    <button data-t="add">افزودن</button>
+    <button data-t="bulk">افزودن گروهی</button>
+    <button data-t="set">تنظیمات</button>
+  </div>
+
+  <section id="t-list">
+    <div class="card">
+      <h2>همه محصولات <span id="cnt" class="mut"></span></h2>
+      <input id="lf" placeholder="جستجو با کد یا اسم…" oninput="renderList()" style="margin-bottom:10px">
+      <div class="tw"><table>
+        <thead><tr><th>کد</th><th>اسم</th><th>موجودی</th><th>خرید</th><th>فروش</th><th>عمده</th><th></th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="t-add" class="hidden">
+    <div class="card">
+      <h2 id="formTitle">افزودن محصول</h2>
+      <div class="grid">
+        <div><label>کد محصول</label><input id="f_code" inputmode="numeric"></div>
+        <div><label>اسم محصول</label><input id="f_name"></div>
+      </div>
+      <div class="grid3" style="margin-top:10px">
+        <div><label>موجودی (تعداد)</label><input id="f_stock" inputmode="numeric"></div>
+        <div><label>قیمت خرید</label><input id="f_buy" inputmode="numeric"></div>
+        <div><label>قیمت فروش</label><input id="f_retail" inputmode="numeric"></div>
+        <div><label>قیمت عمده</label><input id="f_whole" inputmode="numeric"></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button onclick="saveOne()">ذخیره</button>
+        <button class="sec" onclick="resetForm()">پاک کردن فرم</button>
+      </div>
+      <div id="addmsg" class="mut" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="t-bulk" class="hidden">
+    <div class="card">
+      <h2>افزودن گروهی</h2>
+      <p class="mut" style="margin-top:0">هر محصول یک خط، با ویرگول یا تب جدا کن. ترتیب:<br><code>کد , اسم , موجودی , قیمت خرید , قیمت فروش , قیمت عمده</code><br>کد تکراری آپدیت میشه. از اکسل هم میشه کپی کرد.</p>
+      <textarea id="bulkTxt" rows="9" class="ltr" placeholder="1001, Elf Bar BC5000, 12, 450000, 600000, 540000"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button onclick="doBulk()">وارد کردن</button>
+        <button class="sec" onclick="document.getElementById('bulkTxt').value=''">پاک کردن</button>
+      </div>
+      <div id="bulkmsg" class="mut" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="t-set" class="hidden">
+    <div class="card">
+      <h2>اتصال به گیت‌هاب (برای انتشار)</h2>
+      <p class="mut" style="margin-top:0">انتشار یعنی لیست رو توی فایل <code>data.json</code> همین ریپو ذخیره میکنه تا همه ببینن. برای این کار یه توکن گیت‌هاب لازمه (راهنماش پایین هست).</p>
+      <div class="grid">
+        <div><label>اکانت (owner)</label><input id="s_owner" class="ltr" autocapitalize="off"></div>
+        <div><label>اسم ریپو</label><input id="s_repo" class="ltr" autocapitalize="off"></div>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <div><label>برنچ</label><input id="s_branch" class="ltr" autocapitalize="off"></div>
+        <div><label>توکن گیت‌هاب</label><input id="s_token" type="password" class="ltr" placeholder="github_pat_…"></div>
+      </div>
+      <div style="margin-top:12px"><button onclick="saveCfg()">ذخیره تنظیمات</button></div>
+      <div id="cfgmsg" class="mut" style="margin-top:8px"></div>
+      <p class="mut">ساخت توکن: گیت‌هاب ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token. فقط همین ریپو رو انتخاب کن و توی Permissions، گزینه <b>Contents</b> رو بذار روی <b>Read and write</b>. توکن فقط توی همین مرورگر ذخیره میشه.</p>
+    </div>
+    <div class="card">
+      <h2>بکاپ</h2>
+      <p class="mut" style="margin-top:0">قیمت خرید هم همراه بقیه منتشر میشه و همه میتونن ببینن. بکاپ رو هم هر چند وقت یه بار بگیر.</p>
+      <div class="row">
+        <button onclick="exportJSON()">دانلود بکاپ کامل</button>
+        <button class="sec" onclick="document.getElementById('imp').click()">بازگردانی بکاپ</button>
+        <button class="sec" onclick="pull(true)">دریافت لیست از سایت</button>
+        <input id="imp" type="file" accept=".json" class="hidden" onchange="importJSON(this)">
+      </div>
+      <div id="setmsg" class="mut" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>تغییر نام کاربری و رمز</h2>
+      <div class="grid">
+        <div><label>نام کاربری جدید</label><input id="nu" autocapitalize="off"></div>
+        <div><label>رمز جدید</label><input id="np" type="password"></div>
+      </div>
+      <div style="margin-top:12px"><button onclick="changeCred()">ذخیره</button></div>
+      <div id="credmsg" class="mut" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <div class="pub">
+    <span id="pubstat" class="mut">تغییرات هنوز منتشر نشده</span>
+    <button onclick="publish()">🚀 انتشار برای همه</button>
+  </div>
+</div>
+
+<script>
+const K_DATA='p2p_admin_products_v1',K_AUTH='p2p_admin_auth_v1',K_SESS='p2p_admin_sess_v1',K_CFG='p2p_admin_cfg_v1';
+let products=[];
+const $=id=>document.getElementById(id);
+function normDigits(s){return String(s==null?'':s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,،]/g,'').trim()}
+const num=s=>{const n=parseFloat(normDigits(s));return isNaN(n)?0:n};
+const fmt=n=>Number(n||0).toLocaleString('fa-IR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ck=s=>normDigits(s).toLowerCase();
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function load(){try{products=JSON.parse(localStorage.getItem(K_DATA))||[]}catch(e){products=[]}}
+function save(){localStorage.setItem(K_DATA,JSON.stringify(products));$('pubstat').textContent='⚠️ تغییرات هنوز منتشر نشده'}
+function cfg(){
+  let c={};try{c=JSON.parse(localStorage.getItem(K_CFG))||{}}catch(e){}
+  const host=location.hostname,parts=location.pathname.split('/').filter(Boolean);
+  if(!c.owner&&host.endsWith('.github.io'))c.owner=host.split('.')[0];
+  if(!c.repo&&host.endsWith('.github.io')&&parts[0]&&!parts[0].includes('.'))c.repo=parts[0];
+  if(!c.branch)c.branch='main';
+  return c;
+}
+
+/* auth */
+async function getAuth(){let a=null;try{a=JSON.parse(localStorage.getItem(K_AUTH))}catch(e){}
+  if(!a){a={u:'admin',h:await sha('1234'),def:true};localStorage.setItem(K_AUTH,JSON.stringify(a))}return a}
+async function doLogin(){
+  const a=await getAuth();const u=$('lu').value.trim(),h=await sha($('lp').value);
+  if(u===a.u&&h===a.h){sessionStorage.setItem(K_SESS,'1');$('lp').value='';showApp()}
+  else $('lerr').textContent='نام کاربری یا رمز اشتباهه';
+}
+function logout(){sessionStorage.removeItem(K_SESS);location.reload()}
+async function changeCred(){
+  const u=$('nu').value.trim(),p=$('np').value;
+  if(u.length<3||p.length<4){$('credmsg').textContent='نام کاربری حداقل ۳ و رمز حداقل ۴ کاراکتر باشه';return}
+  localStorage.setItem(K_AUTH,JSON.stringify({u,h:await sha(p)}));
+  $('credmsg').textContent='✅ ذخیره شد';$('nu').value='';$('np').value='';
+}
+$('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+$('lu').addEventListener('keydown',e=>{if(e.key==='Enter')$('lp').focus()});
+
+async function showApp(){
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');
+  load();fillCfg();renderList();
+  if(!products.length)pull(false);
+}
+
+/* tabs */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+function go(t){
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  ['list','add','bulk','set'].forEach(s=>$('t-'+s).classList.toggle('hidden',s!==t));
+}
+
+/* add / edit */
+function resetForm(){['f_code','f_name','f_stock','f_buy','f_retail','f_whole'].forEach(i=>$(i).value='');$('formTitle').textContent='افزودن محصول';$('addmsg').textContent=''}
+function saveOne(){
+  const code=normDigits($('f_code').value),name=$('f_name').value.trim();
+  if(!code||!name){$('addmsg').textContent='کد و اسم لازمه';return}
+  const p={code,name,stock:Math.max(0,Math.round(num($('f_stock').value))),buy:num($('f_buy').value),retail:num($('f_retail').value),wholesale:num($('f_whole').value)};
+  const i=products.findIndex(x=>ck(x.code)===ck(code));
+  if(i>=0)products[i]=p;else products.push(p);
+  save();resetForm();$('addmsg').textContent='✅ ذخیره شد (برای دیده شدن توسط بقیه، «انتشار» رو بزن)';renderList();
+}
+function editP(code){
+  const p=products.find(x=>x.code===code);if(!p)return;go('add');
+  $('f_code').value=p.code;$('f_name').value=p.name;$('f_stock').value=p.stock;$('f_buy').value=p.buy||'';$('f_retail').value=p.retail;$('f_whole').value=p.wholesale;
+  $('formTitle').textContent='ویرایش محصول '+p.code;
+}
+function delP(code){if(!confirm('محصول '+code+' حذف بشه؟'))return;products=products.filter(x=>x.code!==code);save();renderList()}
+
+/* bulk */
+function doBulk(){
+  const lines=$('bulkTxt').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  let a=0,u=0,bad=[];
+  lines.forEach((l,idx)=>{
+    const s=l.split(/\t|,|،|;/).map(x=>x.trim());
+    if(s.length<2||!normDigits(s[0])||!s[1]){bad.push(idx+1);return}
+    const p={code:normDigits(s[0]),name:s[1],stock:Math.max(0,Math.round(num(s[2]))),buy:num(s[3]),retail:num(s[4]),wholesale:num(s[5])};
+    const i=products.findIndex(x=>ck(x.code)===ck(p.code));
+    if(i>=0){products[i]=p;u++}else{products.push(p);a++}
+  });
+  save();renderList();
+  $('bulkmsg').textContent=`✅ ${a} جدید، ${u} آپدیت`+(bad.length?` — خط‌های ناقص: ${bad.join('، ')}`:'');
+  if(!bad.length)$('bulkTxt').value='';
+}
+
+/* list */
+function renderList(){
+  const f=ck($('lf').value||'');
+  const arr=products.filter(p=>!f||ck(p.code).includes(f)||p.name.toLowerCase().includes(f)).sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));
+  $('cnt').textContent='('+fmt(products.length)+')';
+  $('tb').innerHTML=arr.map(p=>`<tr><td>${esc(p.code)}</td><td>${esc(p.name)}</td>
+    <td style="color:${p.stock>0?'var(--ok)':'var(--bad)'}">${fmt(p.stock)}</td>
+    <td class="mut">${p.buy?fmt(p.buy):'—'}</td><td>${fmt(p.retail)}</td><td>${fmt(p.wholesale)}</td>
+    <td><button class="sec" onclick="editP('${esc(p.code)}')">ویرایش</button> <button class="del" onclick="delP('${esc(p.code)}')">حذف</button></td></tr>`).join('')
+    ||'<tr><td colspan="7" class="mut">هنوز محصولی نیست.</td></tr>';
+}
+
+/* github */
+function fillCfg(){const c=cfg();$('s_owner').value=c.owner||'';$('s_repo').value=c.repo||'';$('s_branch').value=c.branch||'main';$('s_token').value=c.token||''}
+function saveCfg(){
+  const c={owner:$('s_owner').value.trim(),repo:$('s_repo').value.trim(),branch:$('s_branch').value.trim()||'main',token:$('s_token').value.trim()};
+  localStorage.setItem(K_CFG,JSON.stringify(c));$('cfgmsg').textContent='✅ ذخیره شد';
+}
+async function pull(manual){
+  try{
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw 0;
+    const d=await r.json();
+    if(manual&&!confirm('لیست فعلی با لیست منتشرشده جایگزین بشه؟ (قیمت خریدها حفظ میشه)'))return;
+    const buys={};products.forEach(p=>buys[ck(p.code)]=p.buy||0);
+    products=(d.products||[]).map(p=>({code:String(p.code),name:String(p.name),stock:+p.stock||0,retail:+p.retail||0,wholesale:+p.wholesale||0,buy:(+p.buy)||buys[ck(p.code)]||0}));
+    localStorage.setItem(K_DATA,JSON.stringify(products));renderList();
+    $('pubstat').textContent='✅ لیست از سایت دریافت شد';if(manual)$('setmsg').textContent='✅ دریافت شد';
+  }catch(e){if(manual)$('setmsg').textContent='هنوز فایل data.json توی سایت نیست یا دریافت نشد'}
+}
+async function publish(){
+  const c=cfg();
+  if(!c.owner||!c.repo||!c.token){go('set');$('cfgmsg').textContent='اول اکانت، ریپو و توکن رو وارد کن';return}
+  const body={updated:new Date().toISOString(),products:products.map(p=>({code:p.code,name:p.name,stock:p.stock,buy:p.buy||0,retail:p.retail,wholesale:p.wholesale}))};
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(body,null,1))));
+  const url=`https://api.github.com/repos/${c.owner}/${c.repo}/contents/data.json`;
+  const h={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'};
+  $('pubstat').textContent='در حال انتشار…';
+  try{
+    let sha;
+    const g=await fetch(url+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:h});
+    if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('خطا '+g.status+' (توکن یا اسم ریپو رو چک کن)');
+    const r=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:'update prices',content,branch:c.branch,sha})});
+    if(!r.ok)throw new Error('خطا '+r.status+' (دسترسی Contents توکن رو چک کن)');
+    $('pubstat').innerHTML='<span class="ok">✅ منتشر شد. تا ۱–۲ دقیقه دیگه برای همه بروز میشه.</span>';
+  }catch(e){$('pubstat').textContent='❌ '+e.message}
+}
+
+/* backup */
+function exportJSON(){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(products,null,1)],{type:'application/json'}));
+  a.download='pod2pod-admin-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();$('setmsg').textContent='✅ بکاپ دانلود شد';
+}
+function importJSON(inp){
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{
+    const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;
+    if(!confirm(d.length+' محصول وارد بشه؟ (جایگزین لیست فعلی)'))return;
+    products=d.map(p=>({code:String(p.code),name:String(p.name),stock:+p.stock||0,buy:+p.buy||0,retail:+p.retail||0,wholesale:+p.wholesale||0}));
+    save();renderList();$('setmsg').textContent='✅ بازگردانی شد';
+  }catch(e){$('setmsg').textContent='فایل معتبر نیست'}inp.value=''};
+  r.readAsText(f);
+}
+
+(async()=>{const a=await getAuth();if(a.def)$('firstHint').classList.remove('hidden');if(sessionStorage.getItem(K_SESS)==='1')showApp()})();
+</script>
+</body>
+</html>
