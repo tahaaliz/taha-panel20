@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T07:07:27.229Z",
+ "updated": "2026-12-21T07:08:02.286Z",
  "products": [
   {
    "code": "2010",
@@ -48,6 +48,14 @@
    "buy": 750,
    "retail": 990,
    "wholesale": 0
+  },
+  {
+   "code": "20",
+   "name": "ط",
+   "stock": 220,
+   "buy": 200,
+   "retail": 300,
+   "wholesale": 250
   }
  ]
 }
