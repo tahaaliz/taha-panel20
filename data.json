@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:03:15.574Z",
+ "updated": "2026-12-21T08:10:38.717Z",
  "products": [
   {
    "code": "2010",
@@ -71,6 +71,14 @@
    "stock": 1,
    "buy": 300,
    "retail": 410,
+   "wholesale": 0
+  },
+  {
+   "code": "2019",
+   "name": "Uwell Caliburn GK3دو کارتریج",
+   "stock": 1,
+   "buy": 1600,
+   "retail": 2000,
    "wholesale": 0
   }
  ]
