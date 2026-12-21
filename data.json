@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T07:36:39.120Z",
+ "updated": "2026-12-21T07:55:04.897Z",
  "products": [
   {
    "code": "2010",
@@ -55,6 +55,14 @@
    "stock": 1,
    "buy": 450,
    "retail": 610,
+   "wholesale": 0
+  },
+  {
+   "code": "2017",
+   "name": "VAPEWATCH",
+   "stock": 1,
+   "buy": 1800,
+   "retail": 2430,
    "wholesale": 0
   }
  ]
