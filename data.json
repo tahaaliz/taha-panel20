@@ -1,0 +1,53 @@
+{
+ "updated": "2026-12-21T07:07:27.229Z",
+ "products": [
+  {
+   "code": "2010",
+   "name": "feela ene",
+   "stock": 0,
+   "buy": 900,
+   "retail": 1220,
+   "wholesale": 0
+  },
+  {
+   "code": "2011",
+   "name": "bro fog",
+   "stock": 0,
+   "buy": 950,
+   "retail": 1280,
+   "wholesale": 0
+  },
+  {
+   "code": "2012",
+   "name": "LUCIME X 40000",
+   "stock": 0,
+   "buy": 1650,
+   "retail": 2050,
+   "wholesale": 0
+  },
+  {
+   "code": "2013",
+   "name": "Uwell Caliburn GK3",
+   "stock": 0,
+   "buy": 1000,
+   "retail": 1950,
+   "wholesale": 0
+  },
+  {
+   "code": "2014",
+   "name": "ICON DUO",
+   "stock": 0,
+   "buy": 950,
+   "retail": 1280,
+   "wholesale": 0
+  },
+  {
+   "code": "2015",
+   "name": "BUGATTI Spaceship",
+   "stock": 0,
+   "buy": 750,
+   "retail": 990,
+   "wholesale": 0
+  }
+ ]
+}
