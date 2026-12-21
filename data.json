@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:00:31.930Z",
+ "updated": "2026-12-21T08:03:15.574Z",
  "products": [
   {
    "code": "2010",
@@ -20,7 +20,7 @@
   {
    "code": "2012",
    "name": "LUCIME X 40000",
-   "stock": 0,
+   "stock": 1,
    "buy": 1650,
    "retail": 2050,
    "wholesale": 0
