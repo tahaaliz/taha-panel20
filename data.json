@@ -1,30 +1,6 @@
 {
- "updated": "2026-12-21T07:08:02.286Z",
+ "updated": "2026-12-21T07:11:05.068Z",
  "products": [
-  {
-   "code": "2010",
-   "name": "feela ene",
-   "stock": 0,
-   "buy": 900,
-   "retail": 1220,
-   "wholesale": 0
-  },
-  {
-   "code": "2011",
-   "name": "bro fog",
-   "stock": 0,
-   "buy": 950,
-   "retail": 1280,
-   "wholesale": 0
-  },
-  {
-   "code": "2012",
-   "name": "LUCIME X 40000",
-   "stock": 0,
-   "buy": 1650,
-   "retail": 2050,
-   "wholesale": 0
-  },
   {
    "code": "2013",
    "name": "Uwell Caliburn GK3",
@@ -48,14 +24,6 @@
    "buy": 750,
    "retail": 990,
    "wholesale": 0
-  },
-  {
-   "code": "20",
-   "name": "ط",
-   "stock": 220,
-   "buy": 200,
-   "retail": 300,
-   "wholesale": 250
   }
  ]
 }
