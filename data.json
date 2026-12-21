@@ -1,29 +1,4 @@
 {
- "updated": "2026-12-21T07:11:05.068Z",
- "products": [
-  {
-   "code": "2013",
-   "name": "Uwell Caliburn GK3",
-   "stock": 0,
-   "buy": 1000,
-   "retail": 1950,
-   "wholesale": 0
-  },
-  {
-   "code": "2014",
-   "name": "ICON DUO",
-   "stock": 0,
-   "buy": 950,
-   "retail": 1280,
-   "wholesale": 0
-  },
-  {
-   "code": "2015",
-   "name": "BUGATTI Spaceship",
-   "stock": 0,
-   "buy": 750,
-   "retail": 990,
-   "wholesale": 0
-  }
- ]
+ "updated": "2026-12-21T07:11:37.316Z",
+ "products": []
 }
